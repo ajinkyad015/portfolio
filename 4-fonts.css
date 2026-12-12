@@ -1,0 +1,16 @@
+/* Self-hosted variable fonts (Inter Tight, JetBrains Mono), latin subset.
+   Files sit next to this stylesheet so the site needs no external font host. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('InterTight.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('JetBrainsMono.woff2') format('woff2');
+}

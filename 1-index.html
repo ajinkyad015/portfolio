@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajinkya Datir — I build AI systems that show their work</title>
+<meta name="description" content="Final-year Electronics &amp; Telecommunication student at PICT Pune (2027). I build retrieval systems that cite their sources: RAG backends, agents, and the plumbing that keeps their answers checkable.">
+<meta name="author" content="Ajinkya Datir">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ajinkya Datir — I build AI systems that show their work">
+<meta property="og:description" content="Final-year E&amp;TC at PICT Pune (2027). Retrieval, agents, and the backend plumbing that keeps answers checkable.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="#top">
+      <span class="mark-badge">AD</span>
+      <span class="mark-name">Ajinkya Datir</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to 2027 roles</p>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-main">
+      <p class="eyebrow reveal">Pune, India <span class="sep">/</span> <span id="clock">--:--</span> IST</p>
+      <h1 class="reveal"><span class="ln">I build AI systems</span> <span class="ln">that <span class="accent">show&nbsp;their&nbsp;work</span>.</span></h1>
+      <p class="lede reveal">
+        Final-year Electronics &amp; Telecommunication student at PICT Pune, graduating 2027.
+        Most of my work sits where retrieval meets product: getting a model to answer from one
+        specific document, then proving which page the answer came from.
+      </p>
+      <div class="cta reveal">
+        <a class="btn btn-solid" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="https://github.com/ajinkyad015" target="_blank" rel="noopener">github.com/ajinkyad015<span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <aside class="facts reveal" aria-label="Quick facts">
+      <p class="facts-head">Quick facts</p>
+      <dl>
+        <div><dt>Based in</dt><dd>Pune, Maharashtra</dd></div>
+        <div><dt>Graduating</dt><dd>2027 · B.E. E&amp;TC</dd></div>
+        <div><dt>CGPA</dt><dd>9.14 / 10</dd></div>
+        <div><dt>Focus</dt><dd>Retrieval · agents · backend</dd></div>
+        <div><dt>Now</dt><dd>Open-source PRs, interview prep</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Numbers">
+    <div class="wrap stats-inner">
+      <div class="stat reveal"><span class="stat-num">9.14</span><span class="stat-label">CGPA, semesters 1–5</span></div>
+      <div class="stat reveal"><span class="stat-num">300+</span><span class="stat-label">DSA problems solved</span></div>
+      <div class="stat reveal"><span class="stat-num">1470+</span><span class="stat-label">LeetCode contest rating</span></div>
+      <div class="stat reveal"><span class="stat-num">95%</span><span class="stat-label">BLE detection at 10&nbsp;m, field-tested</span></div>
+    </div>
+  </section>
+
+  <section id="work" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 <span class="sep">/</span> Selected work</p>
+      <h2>Four things I built, and what was hard about each.</h2>
+    </div>
+
+    <div class="grid">
+      <article class="card card-wide reveal">
+        <div class="card-top">
+          <span class="card-index">01</span>
+          <span class="card-rule" aria-hidden="true"></span>
+          <span class="card-kind">Flagship</span>
+        </div>
+        <h3>Fincite — an AI research assistant for NSE filings</h3>
+        <p class="card-meta">Python · FastAPI · LlamaIndex · PostgreSQL + pgvector · React</p>
+        <p class="card-body">
+          Analysts read hundred-page filings to answer one question. Fincite answers the question and
+          hands back the page. A ReAct agent splits cross-company questions into sub-questions and fans
+          retrieval across per-document, metadata-filtered indexes, so evidence stays isolated per filing.
+          Answers stream over SSE with page-level citations and a live trace of tool calls, retrieval and
+          timings. Conversations, document scope and citations persist in PostgreSQL and are rehydrated
+          each turn, with failed messages excluded so a bad generation never contaminates follow-ups.
+        </p>
+        <div class="chips">
+          <span>RAG</span><span>pgvector</span><span>SSE streaming</span><span>async Python</span><span>Docker</span>
+        </div>
+        <a class="card-link" href="https://github.com/ajinkyad015/fincite" target="_blank" rel="noopener">Read the code<span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="card card-narrow reveal">
+        <div class="card-top">
+          <span class="card-index">02</span>
+          <span class="card-rule" aria-hidden="true"></span>
+          <span class="card-kind">Open source</span>
+        </div>
+        <h3>potpie-ai/potpie — PR #1118</h3>
+        <p class="card-meta">Python · vector indexes · codebase context</p>
+        <p class="card-body">
+          The vector index width was hard-coded to 1536, so wiring in an embedding model with a different
+          dimension would quietly build a broken index. The fix derives the width from the configured
+          embedder, validates it before index creation, and fails loudly when an existing index was built
+          at the wrong width. Open, waiting on maintainer review.
+        </p>
+        <div class="chips">
+          <span>open source</span><span>embeddings</span><span>12 new tests</span>
+        </div>
+        <a class="card-link" href="https://github.com/potpie-ai/potpie/pull/1118" target="_blank" rel="noopener">View the pull request<span class="arrow" aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="card card-narrow reveal">
+        <div class="card-top">
+          <span class="card-index">03</span>
+          <span class="card-rule" aria-hidden="true"></span>
+          <span class="card-kind">Data</span>
+        </div>
+        <h3>Zomato order data — a dbt medallion pipeline</h3>
+        <p class="card-meta">dbt · SQL · layered modelling</p>
+        <p class="card-body">
+          Raw order data modelled through bronze, silver and gold layers in dbt: staging models that
+          clean and type the source, intermediate models that join and de-duplicate, and marts shaped for
+          analysis. Uniqueness and not-null tests run on every model, and the generated docs make the
+          warehouse explain itself.
+        </p>
+        <div class="chips">
+          <span>dbt</span><span>data quality tests</span><span>star schema</span>
+        </div>
+      </article>
+
+      <article class="card card-wide reveal">
+        <div class="card-top">
+          <span class="card-index">04</span>
+          <span class="card-rule" aria-hidden="true"></span>
+          <span class="card-kind">Hardware</span>
+        </div>
+        <h3>IoT BLE asset tracker — tag, phone gateway, map</h3>
+        <p class="card-meta">ESP32-C3 · Bluetooth Low Energy · Web Bluetooth · Node.js · Leaflet</p>
+        <p class="card-body">
+          A small BLE tag you can stick on anything, tracked without a SIM. An ESP32-C3 advertises; a
+          Web Bluetooth app turns a nearby phone into the gateway and GPS source; a Node.js REST backend
+          stores positions and a Leaflet map shows each tracker's last known spot and travel history.
+          Two modes: Relay, where nearby phones report automatically, and Owner, a direct link that rings
+          the tag and reads its battery. Field-tested at over 95% detection at 10 m line of sight.
+        </p>
+        <div class="chips">
+          <span>firmware</span><span>BLE</span><span>Node.js</span><span>RSSI modelling</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 <span class="sep">/</span> Stack</p>
+      <h2>What I actually reach for.</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-group reveal">
+        <p class="stack-label">Languages</p>
+        <ul><li>Python</li><li>C++</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li></ul>
+      </div>
+      <div class="stack-group reveal">
+        <p class="stack-label">Backend &amp; AI</p>
+        <ul><li>FastAPI</li><li>LlamaIndex</li><li>OpenAI SDK</li><li>SQLAlchemy</li><li>Node.js</li><li>React</li></ul>
+      </div>
+      <div class="stack-group reveal">
+        <p class="stack-label">Data &amp; infra</p>
+        <ul><li>PostgreSQL</li><li>pgvector</li><li>Supabase</li><li>AWS (S3, IAM)</li><li>Docker</li><li>Render</li><li>Linux</li></ul>
+      </div>
+      <div class="stack-group reveal">
+        <p class="stack-label">Working knowledge</p>
+        <ul><li>Pandas / NumPy</li><li>Power BI</li><li>Advanced Excel</li><li>Git</li><li>CI/CD</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 <span class="sep">/</span> About</p>
+      <h2>A short version.</h2>
+    </div>
+    <div class="about">
+      <div class="about-prose reveal">
+        <p>
+          I'm in my final year of Electronics &amp; Telecommunication engineering at Pune Institute of
+          Computer Technology, graduating in 2027 with a 9.14 CGPA. I started in hardware — BLE tags,
+          embedded boards — and drifted toward software because that is where the interesting problems
+          about trust live: a system is only useful if you can check what it told you.
+        </p>
+        <p>
+          That is the thread through the projects above. Fincite exists because an answer about a filing
+          is worthless without the page it came from. The potpie PR exists because a silently broken index
+          is worse than a loud failure. I care about the unglamorous parts that make the flashy part
+          hold up: retrieval quality, error paths, tests, and traces you can read afterwards.
+        </p>
+        <p>
+          Before this I spent three months as a data analytics intern at Technosys Consulting, rebuilding
+          messy client datasets into normalized PostgreSQL tables and replacing a manual reporting
+          workflow with a repeatable pipeline and dashboards. Outside of code: chess, LeetCode, and
+          markets — I help run sessions for PICT's finance society.
+        </p>
+      </div>
+
+      <div class="about-side reveal">
+        <div class="about-block">
+          <p class="stack-label">Experience</p>
+          <div class="entry">
+            <p class="entry-title">Data Analytics Intern</p>
+            <p class="entry-sub">Technosys Consulting · Pune</p>
+            <p class="entry-date">Dec 2025 — Mar 2026</p>
+          </div>
+        </div>
+        <div class="about-block">
+          <p class="stack-label">Education</p>
+          <div class="entry">
+            <p class="entry-title">B.E. Electronics &amp; Telecommunication</p>
+            <p class="entry-sub">PICT, Pune · CGPA 9.14</p>
+            <p class="entry-date">2023 — 2027</p>
+          </div>
+        </div>
+        <div class="about-block">
+          <p class="stack-label">Also</p>
+          <ul class="plain">
+            <li>Co-organiser, PICT Finance Society</li>
+            <li>Logistics lead, PICT cultural festival (200+ participants)</li>
+            <li>Chess.com rapid 1250+</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact wrap">
+    <p class="eyebrow reveal">04 <span class="sep">/</span> Contact</p>
+    <h2 class="reveal">Building something and need a hand?</h2>
+    <a class="mail reveal" href="mailto:ajinkyadd.2023@gmail.com">ajinkyadd.2023@gmail.com</a>
+    <div class="contact-links reveal">
+      <a href="https://github.com/ajinkyad015" target="_blank" rel="noopener">GitHub<span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://github.com/ajinkyad015/fincite" target="_blank" rel="noopener">Fincite<span class="arrow" aria-hidden="true">↗</span></a>
+      <span class="contact-note">Pune, India · IST (UTC+5:30)</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> Ajinkya Datir</p>
+    <p>Hand-written HTML, CSS and a little JS. No framework, no template.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
